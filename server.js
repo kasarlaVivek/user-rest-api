@@ -19,6 +19,18 @@ App.use(exp.json());
 // routing api
 App.use("/user-api", userApp);
 
+// root route
+App.get("/", (req, res) => {
+  res.status(200).json({
+    message: "Welcome to the User REST API",
+    status: "Server is running smoothly",
+    endpoints: {
+      users: "/user-api/users",
+      userById: "/user-api/user/:id"
+    }
+  });
+});
+
 const Connection = async () => {
   try {
     await connect(process.env.DB_URL);
