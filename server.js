@@ -1,7 +1,7 @@
 import { config } from "dotenv";
 import exp from "express";
-import {connect} from "mongoose";
-import {userApp} from "./APIs/userApi.js";
+import { connect } from "mongoose";
+import { userApp } from "./APIs/userApi.js";
 import cors from "cors";
 config();
 
@@ -9,23 +9,24 @@ config();
 const App = exp();
 // add cors
 App.use(cors({
-  origin:['http://localhost:5173']
+  origin: "*",
+  credentials: true
 }))
 // json parser
 App.use(exp.json());
 
 
 // routing api
-App.use("/user-api",userApp);
+App.use("/user-api", userApp);
 
-const Connection = async() => {
-    try{
-        await connect(process.env.DB_URL) ;
-        console.log("Db connected successfully");
-        App.listen(process.env.PORT,()=>console.log(`listening on port ${process.env.PORT}`));
-    }catch(err){
-        console.log(err.message);
-    }
+const Connection = async () => {
+  try {
+    await connect(process.env.DB_URL);
+    console.log("Db connected successfully");
+    App.listen(process.env.PORT, () => console.log(`listening on port ${process.env.PORT}`));
+  } catch (err) {
+    console.log(err.message);
+  }
 }
 
 Connection();
