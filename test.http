@@ -22,3 +22,12 @@ DELETE http://localhost:3000/user-api/user/69a681853c48a2240d6896aa
 PATCH http://localhost:3000/user-api/user/69a681853c48a2240d6896aa
 
 ###update user by id
+PUT http://localhost:3000/user-api/user/69a681853c48a2240d6896aa
+Content-Type: application/json
+
+{
+    "name":"Deepesh_updated",
+    "email":"deepesh_updated@gmail.com",
+    "dateOfBirth":"2000-01-01",
+    "mobileNumber":9876543210
+}

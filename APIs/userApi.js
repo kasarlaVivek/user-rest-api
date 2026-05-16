@@ -17,7 +17,7 @@ userApp.post('/user', async (req, res) => {
 })
 // read all users
 userApp.get('/users', async (req, res) => {
-    let usersData = await userModel.find({ status: true });
+    let usersData = await userModel.find();
     if (!usersData) {
         return res.status(404).json({ message: "users not found" });
     }
